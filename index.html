@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>솔랭 내기 전적판</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1 id="titleText">솔랭 내기 전적판</h1>
+        <p id="periodText" class="subtitle">기간 설정 대기 중...</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn primary">🔄 전적 갱신</button>
+        <button id="adminBtn" class="btn ghost">⚙ 관리자</button>
+      </div>
+    </header>
+
+    <div class="mode-tabs">
+      <button id="soloTab" class="tab active">개인전</button>
+      <button id="teamTab" class="tab">팀전</button>
+      <span id="statusMsg" class="status-msg"></span>
+    </div>
+
+    <!-- 순위표 -->
+    <section class="card">
+      <h2 id="boardTitle">개인전 순위표</h2>
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
+
+    <!-- 실시간 경기 로그 -->
+    <section class="card">
+      <h2>최근 솔랭 정산 로그</h2>
+      <ul id="matchLogs" class="log-list"></ul>
+    </section>
+  </div>
+
+  <!-- 관리자 모달 -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>관리자 설정</h3>
+        <button id="closeAdmin" class="close-btn">&times;</button>
+      </div>
+
+      <div id="adminLock">
+        <input type="password" id="adminPw" placeholder="관리자 비밀번호 입력" />
+        <button id="unlockBtn" class="btn primary">잠금 해제</button>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="form-group">
+          <label>내기 제목</label>
+          <input type="text" id="setTitle" placeholder="예: 12월 솔랭 멸망전" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>시작일</label>
+            <input type="date" id="setStart" />
+          </div>
+          <div class="form-group">
+            <label>종료일</label>
+            <input type="date" id="setEnd" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>기본 모드</label>
+          <select id="setMode">
+            <option value="solo">개인전</option>
+            <option value="team">팀전</option>
+          </select>
+        </div>
+        <button id="saveSettingsBtn" class="btn primary full">설정 저장</button>
+
+        <hr />
+
+        <h4>참가자 추가</h4>
+        <div class="form-row">
+          <input type="text" id="addName" placeholder="닉네임 (예: Hide on bush)" />
+          <input type="text" id="addTag" placeholder="태그 (예: KR1)" style="max-width:100px" />
+          <input type="text" id="addTeam" placeholder="팀명 (선택)" style="max-width:100px" />
+        </div>
+        <button id="addPlayerBtn" class="btn secondary full">참가자 등록</button>
+
+        <div id="adminPlayerList" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
